@@ -65,7 +65,17 @@ function MapController({ focus, markerRefs, manualPoint, trail }) {
 
 const manilaTime = (iso) =>
   new Date(iso).toLocaleString('en-PH', { timeZone: 'Asia/Manila' });
-
+// Boat icon follows the fisherman's saved address (falls back to the packet's place).
+// "Cabadbaran", "Cabadbaran City", "Brgy 1, Cabadbaran City" all match.
+const BOAT_PLACES = ['Butuan', 'Surigao', 'Nasipit', 'Cabadbaran'];
+function boatKey(s) {
+  for (const text of [s.address, s.place]) {
+    const t = String(text || '').toLowerCase();
+    const hit = BOAT_PLACES.find((p) => t.includes(p.toLowerCase()));
+    if (hit) return hit;
+  }
+  return 'Unknown';
+}
 export default function MapView({ stations, now, isAdmin, focus, manualPoint, trail, onAction }) {
   const markerRefs = useRef({});
   const cartoKey = import.meta.env.VITE_CARTO_KEY;
@@ -93,7 +103,7 @@ export default function MapView({ stations, now, isAdmin, focus, manualPoint, tr
         const lng = parseFloat(s.longitude);
         const timing = getTiming(s, now);
         const op = markerOpacity(timing);
-        const place = (s.place || 'Unknown').trim();
+        const place = boatKey(s);
         const sos = s.sos_status === 1;
         const help = s.help_status === 1;
         const notFound = s.not_found_status === 1;
