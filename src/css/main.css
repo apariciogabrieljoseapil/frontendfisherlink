@@ -11,7 +11,9 @@ body {
     /* Disable scrollbars */
     font-family: sans-serif;
 }
-
+.leaflet-marker-icon {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+}
 #map {
     height: 100vh;
     /* Full viewport height */

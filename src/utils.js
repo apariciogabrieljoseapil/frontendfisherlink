@@ -7,8 +7,8 @@ export function getTiming(station, now = Date.now()) {
 }
 
 export function markerOpacity(t) {
-  if (t.isVeryStale) return { main: 0.3, boat: 0.22 };
-  if (t.isDelayed) return { main: 0.58, boat: 0.45 };
+  if (t.isVeryStale) return { main: 0.6, boat: 0.55 };
+  if (t.isDelayed)   return { main: 0.85, boat: 0.8 };
   return { main: 1, boat: 1 };
 }
 
