@@ -52,6 +52,7 @@ export default function App() {
       await reload();
       alert(ACTION_TEXT[type].done);
     } catch (e) {
+      await reload();
       alert(`Failed to update message: ${e.message}`);
     }
   }

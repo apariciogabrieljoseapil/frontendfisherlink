@@ -63,6 +63,9 @@ function MapController({ focus, markerRefs, manualPoint, trail }) {
   return null;
 }
 
+const manilaTime = (iso) =>
+  new Date(iso).toLocaleString('en-PH', { timeZone: 'Asia/Manila' });
+
 export default function MapView({ stations, now, isAdmin, focus, manualPoint, trail, onAction }) {
   const markerRefs = useRef({});
   const cartoKey = import.meta.env.VITE_CARTO_KEY;
@@ -111,6 +114,17 @@ export default function MapView({ stations, now, isAdmin, focus, manualPoint, tr
                   <p><strong>Latitude:</strong> {lat.toFixed(6)}</p>
                   <p><strong>Longitude:</strong> {lng.toFixed(6)}</p>
                   <p><strong>Message:</strong> <span className="message-text">{s.message}</span></p>
+                  {(sos || help || notFound) && s.sos_since && (
+                    <p>
+                      <strong>SOS since:</strong> {manilaTime(s.sos_since)}
+                      {' '}({s.sos_packet_count} packet{s.sos_packet_count === 1 ? '' : 's'})
+                    </p>
+                  )}
+                  {(sos || help || notFound) && s.sos_latitude != null && s.sos_longitude != null && (
+                    <p>
+                      <strong>SOS position:</strong> {Number(s.sos_latitude).toFixed(6)}, {Number(s.sos_longitude).toFixed(6)}
+                    </p>
+                  )}
                   {s.battery_percentage !== null && <p><strong>Battery:</strong> {s.battery_percentage}%</p>}
                   <p><strong>Inactive For:</strong> {Math.floor(timing.timeGapMinutes)} minute(s)</p>
                   {isAdmin && sos && !help && (
